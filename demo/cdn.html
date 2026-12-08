@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veloquix Form · the script tag</title>
+  <style>
+    body { max-width: 640px; margin: 0 auto; padding: 32px 16px 80px; background: #f6f7fb; color: #172033; font: 16px/1.5 Georgia, serif; }
+    h1 { font-size: 1.6rem; }
+    p.lead { color: #687188; }
+    .card { margin: 24px 0; padding: 20px; border: 1px solid #d9dee8; border-radius: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <h1>The script tag</h1>
+  <p class="lead">
+    Loads the built <code>form.js</code> the way a customer's page does (run <code>npm run build</code> first), and
+    draws a form right where each tag stands. The first posts straight to the form in the address
+    (<code>?formId=…</code>); the second goes through a relay (<code>?relayUrl=…</code>). Without those they use
+    a made-up form id and a route that isn't there, which is enough to see them drawn.
+  </p>
+
+  <div class="card">
+    <script>
+      // Written out by script so the address can choose the form; a real page just has the tag.
+      (function () {
+        var query = new URLSearchParams(location.search);
+        document.write(
+          '<script src="/form.js" data-form-id="' + (query.get("formId") || "68a5f1c7-8692-4fe9-ab02-4cf1856c8d26") + '"' +
+          (query.get("endpoint") ? ' data-endpoint="' + query.get("endpoint") + '"' : "") +
+          ' data-title="Contact us" data-accent="#0f766e"><\/script>');
+      })();
+    </script>
+  </div>
+
+  <div class="card">
+    <script>
+      (function () {
+        var query = new URLSearchParams(location.search);
+        document.write(
+          '<script src="/form.js" data-relay-url="' + (query.get("relayUrl") || "/api/contact") + '"' +
+          " data-title=\"Stay in touch\" data-fields='[{\"name\":\"Email\",\"type\":\"email\",\"as\":\"email\",\"required\":true}]'" +
+          " data-text='{\"submit\":\"Subscribe\"}'><\/script>");
+      })();
+    </script>
+  </div>
+</body>
+</html>

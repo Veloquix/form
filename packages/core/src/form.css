@@ -1,0 +1,235 @@
+/*!
+ * Veloquix Form · https://code.veloquix.com/Veloquix/form · MIT
+ *
+ * THEMING
+ *
+ * The form takes its font and its text colour from the page around it. Set any --vq-form-* custom
+ * property on :root, on a container, or on .vq-form itself to change the rest:
+ *
+ *   :root { --vq-form-accent: #0f766e; --vq-form-radius: 4px; }
+ *
+ * Each one is also a key of the `theme` option, in camelCase (inputBorder is
+ * --vq-form-input-border). A theme option wins over a stylesheet.
+ *
+ *   accent  accent-text  text  muted  input-background  input-border  input-text  error
+ *   font-family  font-size  radius  gap  max-width
+ *
+ * For anything the properties don't reach, every element has a vq-form__* class. Write your rules
+ * as ".vq-form .vq-form__label { … }" and load them after this file.
+ *
+ * The --vqf-* properties are internal: they resolve the public ones against the defaults for the
+ * colour scheme in use. Don't set them; they may change.
+ */
+
+/* Lets the script-tag build see that this file is already on the page. */
+:root {
+  --vq-form-stylesheet: 1;
+}
+
+.vq-form {
+  --vqf-accent: var(--vq-form-accent, #275dad);
+  --vqf-accent-text: var(--vq-form-accent-text, #fff);
+  --vqf-muted: var(--vq-form-muted, #687188);
+  --vqf-input-background: var(--vq-form-input-background, #fff);
+  --vqf-input-border: var(--vq-form-input-border, #bec6d4);
+  --vqf-input-text: var(--vq-form-input-text, #172033);
+  --vqf-error: var(--vq-form-error, #b42318);
+  --vqf-radius: var(--vq-form-radius, 8px);
+  --vqf-gap: var(--vq-form-gap, 1em);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--vq-form-max-width, none);
+  color: var(--vq-form-text, inherit);
+  color-scheme: light;
+  font-family: var(--vq-form-font-family, inherit);
+  font-size: var(--vq-form-font-size, inherit);
+  line-height: 1.45;
+  text-align: start;
+}
+
+.vq-form--dark {
+  --vqf-muted: var(--vq-form-muted, #9aa3b5);
+  --vqf-input-background: var(--vq-form-input-background, #1b2232);
+  --vqf-input-border: var(--vq-form-input-border, #3a465c);
+  --vqf-input-text: var(--vq-form-input-text, #e6e9ef);
+  --vqf-error: var(--vq-form-error, #ffb4b4);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .vq-form--auto {
+    --vqf-muted: var(--vq-form-muted, #9aa3b5);
+    --vqf-input-background: var(--vq-form-input-background, #1b2232);
+    --vqf-input-border: var(--vq-form-input-border, #3a465c);
+    --vqf-input-text: var(--vq-form-input-text, #e6e9ef);
+    --vqf-error: var(--vq-form-error, #ffb4b4);
+    color-scheme: dark;
+  }
+}
+
+/* ---- Defences ---------------------------------------------------------
+ * The form lives in the page's own DOM so that the page can restyle it. The other side of that is
+ * that the page's broad rules ("input { … }", "label { … }") would reach in, so everything inside
+ * starts from the browser's own defaults and is then styled below by its class alone. Typography
+ * is the exception on purpose: it is inherited, so the form reads like the page it is on.
+ */
+
+.vq-form * {
+  all: revert;
+}
+
+.vq-form button {
+  all: unset;
+}
+
+.vq-form *,
+.vq-form *::before,
+.vq-form *::after {
+  box-sizing: border-box;
+}
+
+.vq-form [hidden] {
+  display: none !important;
+}
+
+/* ---- The form ---------------------------------------------------------- */
+
+.vq-form .vq-form__form {
+  display: block;
+  margin: 0;
+}
+
+.vq-form .vq-form__title {
+  margin: 0 0 0.35em;
+  font-size: 1.3em;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.vq-form .vq-form__description {
+  margin: 0 0 var(--vqf-gap);
+  color: var(--vqf-muted);
+}
+
+.vq-form .vq-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vqf-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.vq-form .vq-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  min-width: 0;
+}
+
+.vq-form .vq-form__label {
+  display: block;
+  font-weight: 600;
+}
+
+.vq-form .vq-form__optional {
+  color: var(--vqf-muted);
+  font-weight: 400;
+}
+
+.vq-form .vq-form__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6em 0.75em;
+  border: 1px solid var(--vqf-input-border);
+  border-radius: var(--vqf-radius);
+  background-color: var(--vqf-input-background);
+  color: var(--vqf-input-text);
+  font-family: inherit;
+  /* 16px keeps phones from zooming the page when an input takes focus. */
+  font-size: max(1em, 16px);
+  line-height: 1.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vq-form .vq-form__input {
+    font-size: 1em;
+  }
+}
+
+.vq-form .vq-form__input--textarea {
+  min-height: 5em;
+  resize: vertical;
+}
+
+.vq-form .vq-form__input::placeholder {
+  color: var(--vqf-muted);
+  opacity: 1;
+}
+
+.vq-form .vq-form__input:focus-visible,
+.vq-form .vq-form__checkbox:focus-visible,
+.vq-form .vq-form__submit:focus-visible,
+.vq-form .vq-form__success:focus-visible {
+  outline: 2px solid var(--vqf-accent);
+  outline-offset: 1px;
+}
+
+.vq-form .vq-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  cursor: pointer;
+}
+
+.vq-form .vq-form__checkbox {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0.15em 0 0;
+  accent-color: var(--vqf-accent);
+}
+
+.vq-form .vq-form__fields:disabled .vq-form__input,
+.vq-form .vq-form__fields:disabled .vq-form__check {
+  opacity: 0.6;
+}
+
+.vq-form .vq-form__error {
+  margin: var(--vqf-gap) 0 0;
+  color: var(--vqf-error);
+}
+
+.vq-form .vq-form__submit {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin: var(--vqf-gap) 0 0;
+  padding: 0.7em 1.4em;
+  border-radius: var(--vqf-radius);
+  background: var(--vqf-accent);
+  color: var(--vqf-accent-text);
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+
+.vq-form .vq-form__submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.vq-form .vq-form__submit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.vq-form .vq-form__success {
+  padding: 0.5em 0;
+  font-weight: 600;
+}

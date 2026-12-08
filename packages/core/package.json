@@ -1,0 +1,51 @@
+{
+  "name": "@veloquix/form",
+  "version": "0.0.0-local",
+  "description": "The Veloquix form for any website: a contact form whose submissions land in your agents' inbox, plus the function underneath it. No framework required.",
+  "keywords": [
+    "veloquix",
+    "form",
+    "contact",
+    "widget"
+  ],
+  "author": "Veloquix",
+  "license": "MIT",
+  "homepage": "https://code.veloquix.com/Veloquix/form",
+  "repository": {
+    "type": "git",
+    "url": "https://code.veloquix.com/Veloquix/form",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "registry": "https://code.veloquix.com/api/packages/Veloquix/npm/"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/form.css",
+    "./cdn/form.js": "./dist/cdn/form.js",
+    "./cdn/form.css": "./dist/cdn/form.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/form.css",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/cdn/*.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  }
+}

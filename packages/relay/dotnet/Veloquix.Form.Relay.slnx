@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Veloquix.Form.Relay/Veloquix.Form.Relay.csproj" />
+  <Project Path="tests/Veloquix.Form.Relay.Tests/Veloquix.Form.Relay.Tests.csproj" />
+</Solution>

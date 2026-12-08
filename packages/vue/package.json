@@ -1,0 +1,54 @@
+{
+  "name": "@veloquix/form-vue",
+  "version": "0.0.0-local",
+  "description": "The Veloquix form for Vue 3: a <VeloquixForm /> component and plugin, and a useFormSubmission composable for forms of your own.",
+  "keywords": [
+    "veloquix",
+    "form",
+    "contact",
+    "vue"
+  ],
+  "author": "Veloquix",
+  "license": "MIT",
+  "homepage": "https://code.veloquix.com/Veloquix/form",
+  "repository": {
+    "type": "git",
+    "url": "https://code.veloquix.com/Veloquix/form",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "registry": "https://code.veloquix.com/api/packages/Veloquix/npm/"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/style.css",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build-plugin.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@veloquix/form": "0.0.0-local"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  }
+}

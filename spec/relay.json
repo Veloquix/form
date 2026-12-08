@@ -1,0 +1,351 @@
+{
+  "about": "What every form relay does, whatever language it is written in. Each language's tests run these cases against a stand-in for the Veloquix endpoint, so the five relays can't drift apart, and the widget's tests hold the browser's half of the contract to the same file.",
+  "defaultEndpoint": "https://omni-ingress.live.veloquix.com",
+  "widgetRequest": {
+    "formId": "68a5f1c7-8692-4fe9-ab02-4cf1856c8d26",
+    "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+    "submitterName": "Ada Lovelace",
+    "contact": "+1 512 555 0100",
+    "email": "ada@example.com",
+    "fields": {
+      "Message": "Can someone call me?"
+    }
+  },
+  "options": {
+    "formId": "68a5f1c7-8692-4fe9-ab02-4cf1856c8d26",
+    "submissionKey": "sk_test_4f1b0c9d2e"
+  },
+  "path": "/v1/forms/{formId}/submissions",
+  "cases": [
+    {
+      "name": "takes what the form widget sends to a relay, as it is",
+      "body": {
+        "formId": "68a5f1c7-8692-4fe9-ab02-4cf1856c8d26",
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "submitterName": "Ada Lovelace",
+        "contact": "+1 512 555 0100",
+        "email": "ada@example.com",
+        "fields": {
+          "Message": "Can someone call me?"
+        }
+      },
+      "upstream": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "submitterName": "Ada Lovelace",
+        "contact": "+1 512 555 0100",
+        "email": "ada@example.com",
+        "fields": {
+          "Message": "Can someone call me?"
+        }
+      },
+      "answer": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      }
+    },
+    {
+      "name": "passes a submission on with the server key, and nothing the service did not ask for",
+      "body": {
+        "formId": "ignored-unless-the-route-uses-it",
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "submitterName": "Ada Lovelace",
+        "contact": "+1 512 555 0100",
+        "email": "ada@example.com",
+        "emailVerified": true,
+        "fields": {
+          "Topic": "Billing",
+          "Question": "Can someone call me?"
+        },
+        "somethingElse": "dropped"
+      },
+      "upstream": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "submitterName": "Ada Lovelace",
+        "contact": "+1 512 555 0100",
+        "email": "ada@example.com",
+        "fields": {
+          "Topic": "Billing",
+          "Question": "Can someone call me?"
+        }
+      },
+      "answer": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      }
+    },
+    {
+      "name": "leaves out what the visitor left out, and writes every answer as text",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "submitterName": "",
+        "email": null,
+        "fields": {
+          "Seats": 12,
+          "Newsletter": true,
+          "Note": "x",
+          "Nothing": null
+        }
+      },
+      "upstream": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Seats": "12",
+          "Newsletter": "true",
+          "Note": "x"
+        }
+      },
+      "answer": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      }
+    },
+    {
+      "name": "gives a submission an identifier when the page sent none it can use",
+      "body": {
+        "submissionIdentifier": "not-an-identifier",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "echoed",
+          "status": "Recorded"
+        }
+      },
+      "request": {
+        "submissionIdentifier": "{generated}",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "answer": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "echoed",
+          "status": "Recorded"
+        }
+      }
+    },
+    {
+      "name": "sends to the form named with the call rather than the configured one",
+      "formId": "11111111-2222-4333-8444-555555555555",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "answer": {
+        "status": 202,
+        "json": {
+          "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+          "status": "Recorded"
+        }
+      }
+    },
+    {
+      "name": "answers for itself when there is nothing to send",
+      "body": {
+        "submitterName": "Ada",
+        "fields": {}
+      },
+      "requests": 0,
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "A submission needs at least one answer."
+        }
+      }
+    },
+    {
+      "name": "answers for itself when what the page sent is not a submission at all",
+      "rawBody": "not json",
+      "requests": 0,
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "A submission needs at least one answer."
+        }
+      }
+    },
+    {
+      "name": "hands the service's objection back to the page",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 400,
+        "text": "Provide a submission identifier and 1–28 bounded form fields."
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "Provide a submission identifier and 1–28 bounded form fields."
+        }
+      }
+    },
+    {
+      "name": "says so when the submission is too big",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 413,
+        "text": ""
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "answer": {
+        "status": 413,
+        "json": {
+          "error": "The submission is too large."
+        }
+      }
+    },
+    {
+      "name": "says so when the form is switched off or was never there",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 404,
+        "text": ""
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "answer": {
+        "status": 404,
+        "json": {
+          "error": "This form is not taking submissions."
+        }
+      }
+    },
+    {
+      "name": "raises a refused key as an error of yours, not as an answer for the page",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 401,
+        "text": ""
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "error": {
+        "status": 401,
+        "says": "submission key"
+      }
+    },
+    {
+      "name": "raises a failing service as an error",
+      "body": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "upstream": {
+        "status": 503,
+        "text": "Service Unavailable"
+      },
+      "request": {
+        "submissionIdentifier": "0d0a6c1e-5a1b-4c7d-9e2f-1a2b3c4d5e6f",
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "error": {
+        "status": 503,
+        "says": "503"
+      }
+    },
+    {
+      "name": "refuses a form id that is not one before asking",
+      "formId": "contact-form",
+      "body": {
+        "fields": {
+          "Question": "Hello?"
+        }
+      },
+      "requests": 0,
+      "error": {
+        "says": "form id"
+      }
+    }
+  ]
+}
