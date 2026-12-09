@@ -26,7 +26,7 @@ it is all the form needs.
 ### A script tag
 
 ```html
-<script src="https://cdn.veloquix.com/form/latest/form.js" async
+<script src="https://cdn.veloquix.com/libraries/form/latest/form.js" async
         data-form-id="68a5f1c7-8692-4fe9-ab02-4cf1856c8d26"
         data-title="Contact us"></script>
 ```
@@ -120,7 +120,7 @@ A form sends its submissions one of two ways. Which one follows from the option 
 Give the form its id. That is the whole configuration:
 
 ```html
-<script src="https://cdn.veloquix.com/form/latest/form.js" async data-form-id="68a5f1c7-…"></script>
+<script src="https://cdn.veloquix.com/libraries/form/latest/form.js" async data-form-id="68a5f1c7-…"></script>
 ```
 
 In the portal, the form must be set to take anonymous submissions. List the origins it may be posted from
@@ -142,7 +142,7 @@ whether to accept the submission, and passes it on with a server key that never 
 ```
 
 ```html
-<script src="https://cdn.veloquix.com/form/latest/form.js" async data-relay-url="/api/contact"></script>
+<script src="https://cdn.veloquix.com/libraries/form/latest/form.js" async data-relay-url="/api/contact"></script>
 ```
 
 **2. Add the route to your server**, with the relay for your language. Create a server key in the portal
@@ -376,7 +376,7 @@ they are, and `fields`, `theme` and `text` as JSON. `data-config` takes everythi
 single attributes win over it:
 
 ```html
-<script src="https://cdn.veloquix.com/form/latest/form.js" async
+<script src="https://cdn.veloquix.com/libraries/form/latest/form.js" async
         data-config='{
           "formId": "68a5f1c7-8692-4fe9-ab02-4cf1856c8d26",
           "title": "Request a call back",
@@ -398,7 +398,7 @@ script uses your link instead; point `data-css` at a different file to load that
 `data-css="false"` and supply all the styles yourself.
 
 **Pinning a version.** `latest/` follows releases. Each release also has its own folder that never changes,
-`form/<version>/form.js`, with Subresource Integrity hashes in its `integrity.json`.
+`libraries/form/<version>/form.js`, with Subresource Integrity hashes in its `integrity.json`.
 
 **Hosting the files yourself.** They are two static files with nothing to configure. Each release
 ([Releases](#releases)) carries them as `form-cdn-<version>.tar.gz` and as a `.zip`: unpack either one and

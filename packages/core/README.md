@@ -73,7 +73,7 @@ recorded once.
 The package carries the script-tag build, which is also what Veloquix's CDN serves:
 
 ```html
-<script src="https://cdn.veloquix.com/form/latest/form.js" async
+<script src="https://cdn.veloquix.com/libraries/form/latest/form.js" async
         data-form-id="68a5f1c7-8692-4fe9-ab02-4cf1856c8d26"></script>
 ```
 
