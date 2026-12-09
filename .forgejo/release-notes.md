@@ -6,8 +6,8 @@ The files attached here are the same packages, for downloading by hand:
 
 | Files | What they are |
 |---|---|
-| `form.js`, `form.css`, `form.js.map`, `integrity.json` | The script-tag build, to serve from your own site |
-| `veloquix-form-{npm}.tgz`, and `-react-`, `-vue-`, `-relay-` | The npm packages: the form, its React and Vue plugins, and the relay for Node |
+| `form-cdn-{npm}.tar.gz`, or the same thing as a `.zip` | The script-tag build, to serve from your own site: `form.js`, `form.css`, `form.js.map` and `integrity.json` |
+| `veloquix-form-{npm}.tgz`, and `-react-`, `-vue-`, `-relay-` | The npm packages, as `npm install ./file.tgz` takes them: the form, its React and Vue plugins, and the relay for Node |
 | `Veloquix.Form.Relay.{version}.nupkg` | The relay for .NET |
 | `veloquix_form_relay-{version}`, as `.whl` and `.tar.gz` | The relay for Python |
 | `form-relay-go-{go}.zip` | The relay for Go, as a module zip |
