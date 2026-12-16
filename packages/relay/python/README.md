@@ -24,6 +24,7 @@ relay = FormRelay(
     submission_key=os.environ["VELOQUIX_SUBMISSION_KEY"],
 )
 
+
 @app.post("/api/contact")
 def contact(body: dict) -> Response:
     answer = relay.submit(body)
