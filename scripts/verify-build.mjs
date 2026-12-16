@@ -3,6 +3,7 @@
 //   - every file a package.json exports is there
 //   - each package imports under plain Node, with no browser around (server rendering does exactly this)
 //   - the script-tag files are self-contained and their integrity hashes are right
+//   - every built .js file names its package and build number on its first line
 //   - the plugins ship the same stylesheet as the core
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -43,6 +44,8 @@ for (const [directory, name] of Object.entries(packages)) {
   for (const target of new Set(targets)) {
     check(existsSync(join(root, "packages", directory, target)), `${name} exports ${target}, which was not built`);
   }
+  const entry = read("packages", directory, "dist", "index.js").toString();
+  check(entry.startsWith(`/*! ${name} ${manifest.version} `), `${name}'s dist/index.js does not start with its name and build number`);
   for (const file of ["README.md", "LICENSE"]) {
     check(existsSync(join(root, "packages", directory, file)), `${name} has no ${file}`);
   }
@@ -78,6 +81,7 @@ const stylesheet = read("packages", "core", "dist", "cdn", "form.css").toString(
 const integrity = JSON.parse(read("packages", "core", "dist", "cdn", "integrity.json").toString());
 check(script.includes("VeloquixForm"), "form.js does not define VeloquixForm");
 check(!/^\s*(import|export)\s/m.test(script), "form.js is not self-contained: it still has module syntax");
+check(script.startsWith(`/*! Veloquix Form ${integrity.version} `), `form.js does not start with build number ${integrity.version}`);
 check(script.includes(JSON.stringify(integrity.version)), `form.js is not stamped with version ${integrity.version}`);
 check(stylesheet.includes("--vq-form-stylesheet"), "form.css lost the marker the script looks for");
 for (const file of ["form.js", "form.css"]) {
